@@ -1,0 +1,233 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated CivicFix AI user profile with role, ward, and accessibility preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["citizen", "leader", "official", "worker"] },
+        "ward": { "type": "string", "maxLength": 40 },
+        "preferredLanguage": { "type": "string", "enum": ["en", "te", "hi"] },
+        "highContrast": { "type": "boolean" },
+        "textScale": { "type": "number" },
+        "reduceMotion": { "type": "boolean" },
+        "voiceFirst": { "type": "boolean" },
+        "audioReadouts": { "type": "boolean" },
+        "simplifiedDensity": { "type": "boolean" },
+        "hazardAudioChime": { "type": "boolean" },
+        "smsFallback": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "ward", "createdAt", "updatedAt"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Civic issue complaint with AI triage, local leader verification, working period, emergency bypass, dispatch tracking, and before/after verification.",
+      "type": "object",
+      "properties": {
+        "ticketNumber": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[A-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 3, "maxLength": 1200 },
+        "category": { "type": "string", "maxLength": 80 },
+        "priority": { "type": "string", "enum": ["Emergency", "High", "Medium", "Low"] },
+        "status": {
+          "type": "string",
+          "enum": ["Submitted", "Pending Local Leader", "Under Review", "Routed to Department", "Assigned", "Work Started", "In Progress", "Verification Ready", "Resolved", "Reopened", "Rejected"]
+        },
+        "ward": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 240 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "department": { "type": "string", "maxLength": 80 },
+        "assignedCrewId": { "type": "string", "maxLength": 64 },
+        "assignedCrewName": { "type": "string", "maxLength": 100 },
+        "completionProgress": { "type": "number" },
+        "beforePhotoUrl": { "type": "string", "maxLength": 200000 },
+        "afterPhotoUrl": { "type": "string", "maxLength": 200000 },
+        "aiConfidence": { "type": "number" },
+        "aiOutcome": { "type": "string", "enum": ["Pending", "Verified", "Needs Manual Review", "Suspicious", "Not Resolved"] },
+        "aiExplanation": { "type": "string", "maxLength": 600 },
+        "upvoteCount": { "type": "number" },
+        "groupedReportCount": { "type": "number" },
+        "isEmergency": { "type": "boolean" },
+        "bypassedLeader": { "type": "boolean" },
+        "leaderApprovalStatus": { "type": "string", "enum": ["Pending", "Approved", "Rejected", "Bypassed (Emergency)"] },
+        "leaderApprovedBy": { "type": "string", "maxLength": 120 },
+        "leaderApprovedAt": { "type": "string", "format": "date-time" },
+        "leaderRemarks": { "type": "string", "maxLength": 400 },
+        "workingPeriodHours": { "type": "number" },
+        "workingPeriodLabel": { "type": "string", "maxLength": 80 },
+        "workStartedAt": { "type": "string", "format": "date-time" },
+        "targetCompletionAt": { "type": "string", "format": "date-time" },
+        "escalationLevel": { "type": "number" },
+        "escalatedTo": { "type": "string", "maxLength": 160 },
+        "escalatedAt": { "type": "string", "format": "date-time" },
+        "escalationReason": { "type": "string", "maxLength": 400 },
+        "contractorPaymentHold": { "type": "boolean" },
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ticketNumber",
+        "title",
+        "description",
+        "category",
+        "priority",
+        "status",
+        "ward",
+        "address",
+        "department",
+        "upvoteCount",
+        "groupedReportCount",
+        "isEmergency",
+        "reporterId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ComplaintUpvote": {
+      "title": "ComplaintUpvote",
+      "description": "Single verified citizen support vote on a complaint.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "complaintId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "complaintId", "createdAt"]
+    },
+    "AuditEvent": {
+      "title": "AuditEvent",
+      "description": "Immutable lifecycle audit log event attached to a civic complaint.",
+      "type": "object",
+      "properties": {
+        "complaintId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "detail": { "type": "string", "maxLength": 400 },
+        "eventType": { "type": "string", "enum": ["submitted", "triaged", "leader_approved", "leader_rejected", "emergency_bypass", "assigned", "checkin", "completed", "verified", "reopened", "emergency"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["complaintId", "actorId", "title", "detail", "eventType", "createdAt"]
+    },
+    "FieldCrew": {
+      "title": "FieldCrew",
+      "description": "Municipal field crew shift status, department, and active assignment.",
+      "type": "object",
+      "properties": {
+        "crewCode": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "leadName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "department": { "type": "string", "maxLength": 80 },
+        "ward": { "type": "string", "maxLength": 40 },
+        "slaScore": { "type": "number" },
+        "status": { "type": "string", "enum": ["On Site", "Emergency", "En Route", "Available"] },
+        "assignedTicket": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["crewCode", "leadName", "department", "ward", "slaScore", "status", "assignedTicket", "updatedAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Personal civic update or ward hazard alert for a citizen.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["Emergency Alert", "Ready for Review", "Community", "System"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "read": { "type": "boolean" },
+        "relatedTicketId": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "title", "body", "read", "createdAt"]
+    },
+    "FcmToken": {
+      "title": "FcmToken",
+      "description": "Firebase Cloud Messaging Web Push registration token for citizen status and resolution alerts.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "token": { "type": "string", "minLength": 20, "maxLength": 512 },
+        "platform": { "type": "string", "enum": ["android", "ios", "web"] },
+        "userAgent": { "type": "string", "maxLength": 200 },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "token", "platform", "enabled", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted municipal administrator registry document.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "grantedAt"]
+    },
+    "OfficialApplication": {
+      "title": "OfficialApplication",
+      "description": "Government Official access request verified via email OTP awaiting Municipal Administrator review.",
+      "type": "object",
+      "properties": {
+        "applicantUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "badgeId": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "otpVerified": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "reviewedBy": { "type": "string", "maxLength": 160 },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "reviewNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["applicantUid", "fullName", "email", "department", "badgeId", "otpVerified", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and accessibility settings restricted to owner or municipal admin."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Per-user civic notifications and ward alerts."
+    },
+    "/users/{userId}/fcmTokens/{tokenId}": {
+      "schema": { "$ref": "#/entities/FcmToken" },
+      "description": "Per-user Firebase Cloud Messaging push tokens for instant civic status and resolution alerts."
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/Complaint" },
+      "description": "Civic complaints visible to authenticated users, editable by reporter, assigned crew, or municipal official."
+    },
+    "/complaints/{complaintId}/upvotes/{userId}": {
+      "schema": { "$ref": "#/entities/ComplaintUpvote" },
+      "description": "Verified one-vote-per-citizen support records linked atomically to complaint upvoteCount."
+    },
+    "/complaints/{complaintId}/auditLogs/{eventId}": {
+      "schema": { "$ref": "#/entities/AuditEvent" },
+      "description": "Append-only municipal lifecycle audit logs for a complaint."
+    },
+    "/crews/{crewId}": {
+      "schema": { "$ref": "#/entities/FieldCrew" },
+      "description": "Municipal field crews managed by officials and readable by authenticated portal users."
+    },
+    "/officialApplications/{applicationId}": {
+      "schema": { "$ref": "#/entities/OfficialApplication" },
+      "description": "Government official access requests reviewed and approved exclusively by Municipal Administrators."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator lookup table (read-only for authenticated self-check)."
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "smart civic AI",
+  "description": "Currently, reporting these problems is often difficult because citizens may not know the correct department to contact. Complaints are frequently delayed, difficult to track, and sometimes remain unresolved. There is also a lack of transparency in verifying whether the reported issues have actually been fixed.\n\nThe main problem is the absence of a centralized, transparent, and intelligent system that connects citizens with municipal authorities to report, track, verify, and resolve civic issues efficiently.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

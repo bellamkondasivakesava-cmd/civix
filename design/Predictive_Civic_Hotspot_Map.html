@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Predictive Civic Hotspot Map — CivicFix AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="db8d24a1b584b404===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#2563EB',
+        'electric-purple': '#7C3AED',
+        'accent-cyan': '#06B6D4',
+        'civic-green': '#16A34A',
+        'amber-alert': '#F59E0B',
+        'danger-red': '#EF4444',
+        'slate-canvas': '#F8FAFC',
+        'dark-navy': '#0F172A',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#712AE2',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8A4CFC',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#005E6E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00788C',
+        'light-on-tertiary-container': '#D7F6FF',
+        'light-error': '#B91A24',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD7',
+        'light-on-error-container': '#930013',
+        'light-success': '#006E2D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#7FFC97',
+        'light-on-success-container': '#002109',
+        'light-warning': '#855300',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDDB8',
+        'light-on-warning-container': '#2A1700',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#D2BBFF',
+        'dark-on-secondary': '#3F008E',
+        'dark-secondary-container': '#6001D1',
+        'dark-on-secondary-container': '#C9AEFF',
+        'dark-tertiary': '#4CD7F6',
+        'dark-on-tertiary': '#003640',
+        'dark-tertiary-container': '#00788C',
+        'dark-on-tertiary-container': '#D7F6FF',
+        'dark-error': '#FFB3AD',
+        'dark-on-error': '#68000A',
+        'dark-error-container': '#930013',
+        'dark-on-error-container': '#FFDAD7',
+        'dark-success': '#62DF7D',
+        'dark-on-success': '#003914',
+        'dark-success-container': '#005320',
+        'dark-on-success-container': '#7FFC97',
+        'dark-warning': '#FFB95F',
+        'dark-on-warning': '#472A00',
+        'dark-warning-container': '#653E00',
+        'dark-on-warning-container': '#FFDDB8',
+        'dark-background': '#0B1326',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#0F172A',
+        'dark-surface-dim': '#0B1326',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#060E20',
+        'dark-surface-container-low': '#131B2E',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#283548',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#0053DB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface dark:bg-dark-background">
+
+    <!-- Top Map Toolbar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest/95 dark:bg-dark-surface/95 backdrop-blur-md border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+          <i data-lucide="map" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <div>
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface leading-none">Predictive Civic Hotspot Map</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">OpenStreetMap Layer · Privacy-Protected Public View</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <div class="relative flex items-center">
+          <i data-lucide="search" class="w-4 h-4 text-light-outline absolute left-3 pointer-events-none" aria-hidden="true"></i>
+          <input type="search" placeholder="Search ward, street, or ID" class="pl-9 pr-3 py-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm w-56">
+        </div>
+        <button type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <i data-lucide="locate-fixed" class="w-4 h-4 text-light-primary dark:text-dark-primary" aria-hidden="true"></i>
+          <span data-design-text-token="label-md" class="font-label text-label-md">My Location</span>
+        </button>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-light-warning-container text-light-on-warning-container">DEMO DATA</span>
+        <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Toggle theme" class="w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center">
+          <i data-lucide="sun-moon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Map + Predictive Analytics Split -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-[640px]">
+
+      <!-- Interactive OSM-styled Map Canvas -->
+      <section class="lg:col-span-8 relative bg-light-surface-container-low dark:bg-dark-surface-container-high p-gutter-lg flex flex-col justify-between overflow-hidden border-b lg:border-b-0 lg:border-r border-light-outline-variant dark:border-dark-outline-variant">
+        <!-- Street Grid & Heatmap Blobs -->
+        <svg class="absolute inset-0 w-full h-full opacity-50 pointer-events-none" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 140H800M0 310H800M0 470H800M180 0V600M410 0V600M640 0V600" stroke="currentColor" stroke-width="2" class="text-light-outline-variant dark:text-dark-outline-variant"></path>
+          <path d="M90 600L340 0M410 310L800 180" stroke="currentColor" stroke-width="3" class="text-light-outline/40"></path>
+          <circle cx="520" cy="240" r="78" fill="#7C3AED" fill-opacity="0.16"></circle>
+          <circle cx="240" cy="390" r="64" fill="#EF4444" fill-opacity="0.14"></circle>
+        </svg>
+
+        <!-- Filter Pills Bar -->
+        <div class="relative z-10 flex flex-wrap items-center gap-gutter-xs">
+          <span class="px-3 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">All Categories</span>
+          <span class="px-3 py-1.5 rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface/90 border border-light-outline-variant font-label text-label-sm">Nearby Hazards</span>
+          <span class="px-3 py-1.5 rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface/90 border border-light-outline-variant font-label text-label-sm">Active Repairs</span>
+          <span class="px-3 py-1.5 rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface/90 border border-light-outline-variant font-label text-label-sm">Department Hubs</span>
+          <span class="px-3 py-1.5 rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface/90 border border-light-outline-variant font-label text-label-sm">Predicted Hotspots</span>
+        </div>
+
+        <!-- Color-coded Markers + Popup Detail Card -->
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-gutter-md my-auto py-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm items-start">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant shadow-sm">
+              <span class="w-3 h-3 rounded-full bg-danger-red"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">CF-2026-00130 · Open Manhole (High)</span>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant shadow-sm">
+              <span class="w-3 h-3 rounded-full bg-amber-alert"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">CF-2026-00125 · School Pothole (Medium)</span>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant shadow-sm">
+              <span class="w-3 h-3 rounded-full bg-royal-blue"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">CF-2026-00129 · Waterlogging (Reported)</span>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant shadow-sm">
+              <span class="w-3 h-3 rounded-full bg-civic-green"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">CF-2026-00126 · Market Sanitation (Resolved)</span>
+            </div>
+          </div>
+
+          <!-- Selected Complaint Popup Card -->
+          <article class="bg-light-surface-container-lowest/95 dark:bg-dark-surface/95 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md shadow-md flex flex-col gap-gutter-sm self-center">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">CF-2026-00130</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container">High-Priority Hazard</span>
+            </div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Open Manhole near Pedestrian Walkway</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Drainage Crew #04 en route · 81 citizen supporters · Citizen identities anonymized.
+            </p>
+            <a href="#directions" class="inline-flex items-center gap-1.5 text-light-primary dark:text-dark-primary font-label text-label-md">
+              <i data-lucide="navigation" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Open Route Directions</span>
+            </a>
+          </article>
+        </div>
+
+        <!-- Floating Glass Legend -->
+        <div class="relative z-10 bg-light-surface-container-lowest/90 dark:bg-dark-surface/90 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant rounded px-gutter-md py-2.5 flex flex-wrap items-center gap-gutter-md self-start shadow-sm">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-danger-red"></span><span data-design-text-token="label-sm" class="font-label text-label-sm">High-Priority</span></span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-alert"></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Medium</span></span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-royal-blue"></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Reported</span></span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-civic-green"></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Resolved</span></span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-electric-purple"></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Predicted Hotspot</span></span>
+        </div>
+      </section>
+
+      <!-- Predictive Hotspot Ranking Sidebar -->
+      <aside class="lg:col-span-4 bg-light-surface-container-lowest dark:bg-dark-surface p-gutter-lg flex flex-col gap-gutter-md">
+        <div>
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Predictive Hotspot Ranking</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Distinguishes historical incidents from AI preventive forecasts.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <article class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Gandhi Nagar Drain Corridor</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">Model Prediction</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+              Historical: 9 clogs in 12 mos · Recurrence: 78% · Preventive desilting advised.
+            </p>
+          </article>
+
+          <article class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Govt. School Junction</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-warning-container text-light-on-warning-container">Confirmed Cluster</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+              Historical: 6 potholes · 42 citizen votes · Road resurfacing scheduled.
+            </p>
+          </article>
+        </div>
+
+        <div class="mt-auto p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Purple zones represent statistical forecasts from historical complaints, not confirmed active incidents.
+          </p>
+        </div>
+      </aside>
+
+    </main>
+
+  </div>
+
+
+</body></html>
